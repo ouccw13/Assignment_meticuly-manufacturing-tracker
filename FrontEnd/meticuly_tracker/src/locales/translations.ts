@@ -5,6 +5,8 @@ export interface DashboardTranslations {
   siteTitle: string;
   manufacturing: string;
   breadcrumb: string;
+  openMenu: string;
+  closeMenu: string;
   dashboard: string;
   productionBoard: string;
   resources: string;
@@ -103,6 +105,8 @@ const translations: Record<Language, DashboardTranslations> = {
     siteTitle: "Manufacturing Process Tracker",
     manufacturing: "Manufacturing",
     breadcrumb: "Manufacturing / Overview",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     dashboard: "Dashboard",
     productionBoard: "Production board",
     resources: "Resources",
@@ -215,18 +219,20 @@ const translations: Record<Language, DashboardTranslations> = {
     siteTitle: "ระบบติดตามกระบวนการผลิตและทรัพยากร (Manufacturing Process Tracker)",
     manufacturing: "การผลิต",
     breadcrumb: "การผลิต / ภาพรวม",
+    openMenu: "เปิดเมนู",
+    closeMenu: "ปิดเมนู",
     dashboard: "แดชบอร์ด",
     productionBoard: "บอร์ดการผลิต",
     resources: "ทรัพยากร",
     auditTrail: "ประวัติการใช้ทรัพยากร",
     productionOverview: "ภาพรวมการผลิต",
-    sidebarDescription: "ติดตามงานผลิตอิมแพลนต์เฉพาะบุคคล ทรัพยากร และการใช้วัสดุได้ในที่เดียว",
+    sidebarDescription: "ติดตามงานผลิตเฉพาะบุคคล ทรัพยากร และการใช้วัสดุได้ในที่เดียว",
     dashboardTitle: "แดชบอร์ดการผลิต",
     team: "ทีมการผลิต",
     workspace: "พื้นที่ปฏิบัติงาน",
     liveOverview: "ภาพรวมการผลิตปัจจุบัน",
     overviewTitle: "ภาพรวมการผลิต",
-    overviewDescription: "ติดตามความคืบหน้าการผลิตและวัสดุสำหรับอิมแพลนต์เฉพาะบุคคล",
+    overviewDescription: "ติดตามความคืบหน้าการผลิตและวัสดุสำหรับเฉพาะบุคคล",
     refresh: "โหลดข้อมูลใหม่",
     refreshing: "กำลังโหลด...",
     createOrder: "สร้างคำสั่งผลิต",

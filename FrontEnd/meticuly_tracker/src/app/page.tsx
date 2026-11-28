@@ -50,6 +50,7 @@ export default function Home() {
   const [language, setLanguage] = useState<Language>("th");
   const languageRef = useRef(language);
   const [activeSection, setActiveSection] = useState<DashboardSection>("overview");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const copy = getTranslations(language);
 
   async function refreshDashboard() {
@@ -177,16 +178,39 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto flex min-h-screen max-w-[1600px]">
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-slate-200 bg-white p-6 lg:flex lg:flex-col">
-          <a className="flex items-center gap-3" href="#" aria-label={`Meticuly ${copy.manufacturing} dashboard`}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-sm font-bold text-white">
-              M
-            </span>
-            <span>
-              <span className="block text-sm font-bold tracking-wide text-slate-900">METICULY</span>
-              <span className="block text-xs leading-5 text-slate-500">{copy.siteTitle}</span>
-            </span>
-          </a>
+        {isSidebarOpen && (
+          <button
+            type="button"
+            aria-label={copy.closeMenu}
+            className="fixed inset-0 z-40 bg-slate-950/40 lg:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+          />
+        )}
+        <aside
+          id="dashboard-sidebar"
+          className={`fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-6 transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:z-auto ${
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          }`}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <a className="flex items-center gap-3" href="#" aria-label={`Meticuly ${copy.manufacturing} dashboard`}>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-sm font-bold text-white">
+                M
+              </span>
+              <span>
+                <span className="block text-sm font-bold tracking-wide text-slate-900">METICULY</span>
+                <span className="block text-xs leading-5 text-slate-500">{copy.siteTitle}</span>
+              </span>
+            </a>
+            <button
+              type="button"
+              aria-label={copy.closeMenu}
+              onClick={() => setIsSidebarOpen(false)}
+              className="rounded-lg px-2 py-1 text-xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
+            >
+              ×
+            </button>
+          </div>
           <nav className="mt-12 space-y-2" aria-label={copy.dashboard}>
             {(
               [
@@ -202,9 +226,12 @@ export default function Home() {
                 <button
                   type="button"
                   key={item.id}
+                  onClick={() => {
+                    setActiveSection(item.id);
+                    setIsSidebarOpen(false);
+                  }}
                   aria-current={isActive ? "page" : undefined}
                   aria-pressed={isActive}
-                  onClick={() => setActiveSection(item.id)}
                   className={`w-full text-left flex items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
                     isActive
                       ? "border-emerald-700 bg-emerald-50 font-semibold text-emerald-800"
@@ -223,6 +250,16 @@ export default function Home() {
           <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 px-4 py-4 backdrop-blur sm:px-6 lg:px-8">
             <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4">
               <div className="flex items-center gap-3 lg:hidden">
+                <button
+                  type="button"
+                  aria-label={isSidebarOpen ? copy.closeMenu : copy.openMenu}
+                  aria-expanded={isSidebarOpen}
+                  aria-controls="dashboard-sidebar"
+                  onClick={() => setIsSidebarOpen((open) => !open)}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-lg text-slate-700 shadow-sm"
+                >
+                  {isSidebarOpen ? "×" : "☰"}
+                </button>
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-700 text-sm font-bold text-white">
                   M
                 </span>
