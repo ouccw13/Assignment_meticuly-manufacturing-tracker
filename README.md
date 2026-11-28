@@ -26,7 +26,8 @@ Please ensure the following tools are installed on your machine before running t
 Open a terminal and navigate to the `backend` directory:
 
 ```bash
-cd backend
+cd BackEnd
+cd meticuly_tracker_api
 dotnet restore
 dotnet run
 ```
@@ -39,7 +40,8 @@ dotnet run
 Open a **new terminal window** and navigate to the `frontend` directory:
 
 ```bash
-cd frontend
+cd FrontEnd
+cd meticuly_tracker
 npm install
 ```
 *(Note: Ensure the API base URL in `src/services/api.ts` points to your running backend port, e.g., `http://localhost:5099`).*
