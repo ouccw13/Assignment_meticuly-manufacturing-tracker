@@ -1,0 +1,6 @@
+@meticuly_tracker_api_HostAddress = http://localhost:5099
+
+GET {{meticuly_tracker_api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
